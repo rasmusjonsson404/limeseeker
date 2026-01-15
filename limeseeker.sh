@@ -37,6 +37,8 @@ MODULES=(
 # ------------------------
 # Ladda biblioteksfilerna
 # ------------------------
+source "$BASE_DIR/lib/config.sh"
+load_config
 source "$BASE_DIR/lib/privileges.sh"
 source "$BASE_DIR/lib/colors.sh"
 source "$BASE_DIR/lib/logging.sh"
@@ -53,7 +55,7 @@ parse_flags "$@"
 # --------------
 # Logghantering
 # --------------
-REPORT_DIR="$BASE_DIR/reports"
+REPORT_DIR="${LOG_DIR:-$BASE_DIR/reports}"
 mkdir -p "$REPORT_DIR"
 export REPORT_FILE="$REPORT_DIR/LimeSeeker_$(date +%Y%m%d_%H%M%S).txt"
 

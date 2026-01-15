@@ -39,7 +39,7 @@ check_cve() {
 
     local results
     results=$(searchsploit --cve "$name" 2>/dev/null | \
-        grep -E "CVE-[0-9]{4}-[0-9]{4,7}" | head -n 10)
+        grep -E "CVE-[0-9]{4}-[0-9]{4,7}" | head -n "$MAX_DISPLAY_LINES")
 
     if [ -z "$results" ]; then
         ui_echo "${GREEN}[OK] No CVEs found in local database${NC}"
@@ -207,18 +207,18 @@ local_security() {
     # Global skrivåtkomst
     # ---------------------
     sleep 0.5
-    ui_echo "${GREEN}${BOLD}▶ WORLD-WRITABLE FILES (TOP 10):${NC}"
-    log_to_file "▶ WORLD-WRITABLE FILES (TOP 10):"
-    find / -xdev -type f -perm -0002 2>/dev/null | head -n 10
+    ui_echo "${GREEN}${BOLD}▶ WORLD-WRITABLE FILES (TOP $MAX_DISPLAY_LINES):${NC}"
+    log_to_file "▶ WORLD-WRITABLE FILES (TOP $MAX_DISPLAY_LINES):"
+    find / -xdev -type f -perm -0002 2>/dev/null | head -n "$MAX_DISPLAY_LINES"
     echo
 
     # ---------------
     # SUID binärer
     # ---------------
     sleep 0.5
-    ui_echo "${GREEN}${BOLD}▶ SUID BINARIES (TOP 10):${NC}"
-    log_to_file "▶ SUID BINARIES (TOP 10):"
-    find / -xdev -perm -4000 -type f 2>/dev/null | head -n 10
+    ui_echo "${GREEN}${BOLD}▶ SUID BINARIES (TOP $MAX_DISPLAY_LINES):${NC}"
+    log_to_file "▶ SUID BINARIES (TOP $MAX_DISPLAY_LINES):"
+    find / -xdev -perm -4000 -type f 2>/dev/null | head -n "$MAX_DISPLAY_LINES"
     echo
 
     # -----------
